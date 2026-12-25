@@ -1,0 +1,774 @@
+/* KRITALAYA — Homepage V1
+   Brand: Indian handicrafts reselling boutique
+   Stack: Node.js, Express, EJS, plain CSS
+*/
+
+/* ==========================================================================
+   Brand colour variables (mandatory HEX values)
+   ========================================================================== */
+:root {
+  --ivory: #F9F6F1;
+  --terracotta: #C46D65;
+  --indigo: #1B365D;
+  --gold: #C89D3C;
+  --ink: #1A1A1A;
+  --border: #E6DFD5;
+  --white: #FFFFFF;
+  --shadow: rgba(27, 54, 93, 0.08);
+  --muted: #8a8175;
+  --muted-light: #d8cebd;
+  --footer-border: #3d5273;
+}
+
+/* ==========================================================================
+   Reset
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+  font-size: 16px;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.section {
+  padding: 5rem 0;
+}
+
+.section-white {
+  background: var(--white);
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: 2rem;
+  color: var(--indigo);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Layout grids
+   ========================================================================== */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 2rem;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  border: 1px solid;
+  border-radius: 2px;
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: #a85a53;
+  border-color: #a85a53;
+}
+
+.btn-secondary {
+  background: transparent;
+  border-color: var(--terracotta);
+  color: var(--terracotta);
+}
+
+.btn-secondary:hover {
+  background: var(--terracotta);
+  color: var(--white);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.btn-outline:hover {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+.btn:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Section 1 — Announcement bar
+   ========================================================================== */
+.announcement {
+  background: var(--indigo);
+  color: var(--ivory);
+  font-size: 0.85rem;
+  padding: 0.5rem 1.25rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   Section 2 — Sticky header
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+.header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 64px;
+}
+
+.logo {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: 0.06em;
+}
+
+.main-nav .nav-list {
+  display: flex;
+  gap: 1.75rem;
+  list-style: none;
+}
+
+.main-nav a {
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding: 0.5rem 0;
+  position: relative;
+}
+
+.main-nav a:hover {
+  color: var(--terracotta);
+}
+
+.main-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--terracotta);
+  transition: width 0.2s ease;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-cart {
+  font-size: 0.85rem;
+  color: var(--indigo);
+  padding: 0.35rem 0;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.5rem 0.75rem;
+  color: var(--indigo);
+  font-size: 1.25rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.nav-toggle:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Visibility utilities for responsive header */
+.mobile-only {
+  display: none;
+}
+.desktop-only {
+  display: block;
+}
+
+/* ==========================================================================
+   Image frames (graceful missing-image handling)
+   ========================================================================== */
+.img-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.img-placeholder {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Section 3 — Hero
+   ========================================================================== */
+.hero {
+  padding: 6rem 0 4rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  color: var(--gold);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.15;
+  color: var(--indigo);
+  margin-bottom: 1.25rem;
+  font-weight: 700;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin-bottom: 1.75rem;
+  max-width: 480px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-image .img-frame {
+  aspect-ratio: 4 / 5;
+}
+
+/* ==========================================================================
+   Section 4 — Shop by Craft cards
+   ========================================================================== */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+  color: var(--indigo);
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.card-link {
+  font-size: 0.9rem;
+  color: var(--terracotta);
+  font-weight: 700;
+  display: inline-block;
+}
+
+.card-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Section 5 — Product cards
+   ========================================================================== */
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+}
+
+.craft-tag {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.product-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--indigo);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.price-current {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.price-mrp {
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* ==========================================================================
+   Section 6 — Promise strip (indigo background)
+   ========================================================================== */
+.promise-strip {
+  background: var(--indigo);
+  color: var(--ivory);
+  padding: 5rem 0;
+}
+
+.promise-strip .section-title {
+  color: var(--ivory);
+}
+
+.promise-item h3 {
+  color: var(--ivory);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.promise-item p {
+  color: var(--muted-light);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Section 7 — Craft story teaser
+   ========================================================================== */
+.craft-story .two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.craft-story .section-title {
+  text-align: left;
+}
+
+.story-eyebrow {
+  color: var(--gold);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.craft-story h2 {
+  font-size: 2rem;
+  color: var(--indigo);
+  margin-bottom: 1rem;
+  line-height: 1.25;
+}
+
+.craft-story p {
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+  max-width: 520px;
+}
+
+.story-image .img-frame {
+  aspect-ratio: 4 / 5;
+}
+
+/* ==========================================================================
+   Section 8 — Trust bar (white background)
+   ========================================================================== */
+.trust-bar .grid {
+  gap: 2rem;
+}
+
+.trust-item h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--indigo);
+}
+
+.trust-item p {
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Section 9 — Social strip
+   ========================================================================== */
+.social-strip {
+  background: var(--ivory);
+  padding: 5rem 0;
+  text-align: center;
+}
+
+.social-strip h2 {
+  font-size: 2rem;
+  color: var(--indigo);
+  margin-bottom: 0.75rem;
+}
+
+.social-strip p {
+  color: var(--muted);
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Section 10 — Footer (indigo background)
+   ========================================================================== */
+.site-footer {
+  background: var(--indigo);
+  color: var(--ivory);
+  padding: 5rem 0 3rem;
+}
+
+.site-footer .footer-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--terracotta);
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.site-footer .footer-tagline {
+  color: var(--gold);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.site-footer .footer-desc {
+  font-size: 0.95rem;
+  color: var(--muted-light);
+  margin-bottom: 2rem;
+  max-width: 320px;
+  line-height: 1.7;
+}
+
+.site-footer h4 {
+  font-size: 1rem;
+  color: var(--ivory);
+  margin-bottom: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.site-footer .footer-links {
+  list-style: none;
+}
+
+.site-footer .footer-links li {
+  margin-bottom: 0.75rem;
+}
+
+.site-footer .footer-links a {
+  color: var(--muted-light);
+  font-size: 0.95rem;
+}
+
+.site-footer .footer-links a:hover {
+  color: var(--terracotta);
+}
+
+.footer-bottom {
+  margin-top: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--footer-border);
+  text-align: center;
+  color: var(--muted-light);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Demo note
+   ========================================================================== */
+.demo-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* Placeholder pages */
+.placeholder-page {
+  max-width: 620px;
+  margin: 4rem auto;
+  text-align: center;
+  padding: 0 1.25rem;
+}
+.placeholder-page h1 {
+  font-size: 2rem;
+  color: var(--indigo);
+  margin-bottom: 1rem;
+}
+.placeholder-page p {
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   Responsive behaviour
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .craft-story .two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .main-nav {
+    position: fixed;
+    inset: 64px 0 0 auto;
+    background: var(--white);
+    width: 260px;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.08);
+    z-index: 200;
+    padding: 1.25rem;
+    border-left: 1px solid var(--border);
+  }
+
+  .main-nav.open {
+    transform: translateX(0);
+  }
+
+  .main-nav .nav-list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .main-nav .nav-list li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .main-nav .nav-list a {
+    display: block;
+    padding: 1rem 0;
+    font-size: 1rem;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .hero h1 {
+    font-size: 2.25rem;
+  }
+
+  .section {
+    padding: 3.5rem 0;
+  }
+
+  .promise-strip,
+  .social-strip {
+    padding: 3.5rem 0;
+  }
+
+  .site-footer {
+    padding: 4rem 0 2.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-3,
+  .grid-4,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .btn {
+    width: 100%;
+    text-align: center;
+    padding: 0.85rem 1rem;
+  }
+
+  .social-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .site-header .header-inner {
+    min-height: 56px;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .section {
+    padding: 2.75rem 0;
+  }
+
+  .promise-strip,
+  .social-strip {
+    padding: 2.75rem 0;
+  }
+
+  .site-footer {
+    padding: 3rem 0 2rem;
+  }
+
+  .footer-title,
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+}

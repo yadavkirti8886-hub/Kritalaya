@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | KRITALAYA</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <!-- SECTION 1 — ANNOUNCEMENT BAR -->
+  <div class="announcement">Free shipping above ₹999 · Prepaid orders ship faster</div>
+
+  <!-- SECTION 2 — STICKY HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">KRITALAYA</a>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-list">
+          <% navigation.forEach(function(item) { %>
+            <li><a href="<%= item.href %>"><%= item.label %></a></li>
+          <% }); %>
+          <li class="mobile-only"><a href="/contact">Contact</a></li>
+          <li class="mobile-only"><a href="/cart">Cart</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions desktop-only">
+        <a href="/contact" class="btn btn-outline">Contact</a>
+        <a href="/cart" class="nav-cart">Cart</a>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- SECTION 3 — HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="hero-eyebrow">ABODE OF HANDMADE CREATIONS</p>
+            <h1>Handmade, not mass-made.</h1>
+            <p class="hero-desc">Indian crafts, sourced directly from artisans. Every piece is made by hand, in small batches, and carries the name of the craft and the cluster it comes from.</p>
+            <div class="hero-buttons">
+              <a href="/shop" class="btn btn-primary">Shop the Craft</a>
+              <a href="/artisans" class="btn btn-secondary">Meet the Artisans</a>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="img-frame hero-img-frame">
+              <img src="/images/WhatsApp Image 2026-12-25 at 7.50.11 PM.jpeg" alt="Hero image - Indian handicrafts collection" onerror="hideBrokenImage(this)">
+              <div class="img-placeholder">Hero image coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 — SHOP BY CRAFT -->
+    <section class="section" id="crafts">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Shop by Craft</h2>
+        </header>
+        <div class="grid grid-3">
+          <% categories.forEach(function(cat) { %>
+            <article class="card">
+              <div class="img-frame">
+                <img src="<%= cat.image %>" alt="<%= cat.alt %>" onerror="hideBrokenImage(this)">
+                <div class="img-placeholder"><%= cat.name %> image coming soon</div>
+              </div>
+              <div class="card-body">
+                <h3><%= cat.name %></h3>
+                <p><%= cat.description %></p>
+                <a href="/collections/<%= cat.slug %>" class="card-link">Explore →</a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 — NEW FROM THE WORKSHOPS (white background) -->
+    <section class="section section-white" id="new">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">New from the Workshops</h2>
+        </header>
+        <div class="grid grid-3">
+          <% products.forEach(function(p) { %>
+            <article class="product-card">
+              <div class="img-frame">
+                <img src="<%= p.image %>" alt="<%= p.alt %>" onerror="hideBrokenImage(this)">
+                <div class="img-placeholder"><%= p.name %> image coming soon</div>
+              </div>
+              <div class="card-body">
+                <span class="craft-tag"><%= p.craft %> · <%= p.cluster %></span>
+                <h3><%= p.name %></h3>
+                <div class="price">
+                  <span class="price-current"><%= formatPrice(p.price) %></span>
+                  <span class="price-mrp"><%= formatPrice(p.mrp) %></span>
+                </div>
+                <a href="/products/<%= p.slug %>" class="card-link">View product →</a>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+        <p class="demo-note">Initial demonstration catalogue entries. Not verified, purchased or stocked.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 6 — PROMISE STRIP (indigo background) -->
+    <section class="promise-strip">
+      <div class="container">
+        <div class="grid grid-4">
+          <% promiseItems.forEach(function(p) { %>
+            <div class="promise-item">
+              <h3><%= p.title %></h3>
+              <p><%= p.description %></p>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7 — CRAFT STORY TEASER -->
+    <section class="section craft-story">
+      <div class="container">
+        <div class="two-col">
+          <div class="story-content">
+            <p class="story-eyebrow">CRAFT STORIES</p>
+            <h2>What is Meenakari?</h2>
+            <p>Meenakari is a traditional art of decorating metal surfaces with colourful vitreous enamel. Jaipur is renowned for its Meenakari craftsmanship, where intricate designs and vivid colours transform metal into beautiful objects.</p>
+            <a href="/stories/meenakari" class="btn btn-outline">Read the craft story →</a>
+          </div>
+          <div class="story-image">
+            <div class="img-frame story-img-frame">
+              <img src="/images/WhatsApp Image 2026-12-25 at 7.50.12 PM.jpeg" alt="Craft story image - Meenakari or artisan process" onerror="hideBrokenImage(this)">
+              <div class="img-placeholder">Craft story image coming soon</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8 — TRUST BAR (white background) -->
+    <section class="section section-white trust-bar">
+      <div class="container">
+        <div class="grid grid-3">
+          <% trustItems.forEach(function(t) { %>
+            <div class="trust-item">
+              <h3><%= t.title %></h3>
+              <p><%= t.description %></p>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9 — SOCIAL STRIP -->
+    <section class="social-strip">
+      <div class="container">
+        <h2>See the making.</h2>
+        <p>Process videos, new batches, and restock alerts.</p>
+        <div class="social-buttons">
+          <a href="https://instagram.com/kritalaya" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Follow on Instagram</a>
+          <a href="https://wa.me/91XXXXXXXXXX" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECTION 10 — FOOTER (indigo background) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <h3 class="footer-logo">KRITALAYA</h3>
+          <p class="footer-tagline">The Art of Indian Craftsmanship.</p>
+          <p class="footer-desc">Bringing the beauty of Indian handmade creations closer to you. Thoughtfully sourced, made by hand and never mass-made.</p>
+        </div>
+        <% footerNavGroups.forEach(function(group) { %>
+          <div class="footer-col">
+            <h4><%= group.heading %></h4>
+            <ul class="footer-links">
+              <% group.links.forEach(function(link) { %>
+                <li><a href="<%= link.href %>"><%= link.label %></a></li>
+              <% }); %>
+            </ul>
+          </div>
+        <% }); %>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <%= currentYear %> Kritalaya. Handmade, not mass-made.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Graceful missing-image handling: hide broken image, show styled placeholder
+    function hideBrokenImage(img) {
+      var frame = img.closest('.img-frame');
+      if (!frame) return;
+      img.style.display = 'none';
+      var placeholder = frame.querySelector('.img-placeholder');
+      if (placeholder) placeholder.style.display = 'flex';
+    }
+
+    // Mobile navigation toggle
+    (function() {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('main-nav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', function() {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('open');
+      });
+    })();
+  </script>
+</body>
+</html>

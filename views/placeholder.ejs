@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | KRITALAYA</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="announcement">Free shipping above ₹999 · Prepaid orders ship faster</div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="logo">KRITALAYA</a>
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-list">
+          <li><a href="/">Home</a></li>
+          <li><a href="/shop">Shop All</a></li>
+          <li><a href="/artisans">Our Artisans</a></li>
+          <li><a href="/about">About</a></li>
+          <li class="mobile-only"><a href="/contact">Contact</a></li>
+          <li class="mobile-only"><a href="/cart">Cart</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions desktop-only">
+        <a href="/cart" class="nav-cart">Cart</a>
+      </div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="placeholder-page">
+      <h1><%= title %></h1>
+      <p><%= message %></p>
+      <p><a href="/" class="btn btn-primary">&larr; Return to homepage</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col brand-col">
+          <h3 class="footer-logo">KRITALAYA</h3>
+          <p class="footer-tagline">The Art of Indian Craftsmanship.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <%= currentYear %> Kritalaya. Handmade, not mass-made.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function hideBrokenImage(img) {
+      var frame = img.closest('.img-frame');
+      if (!frame) return;
+      img.style.display = 'none';
+      var placeholder = frame.querySelector('.img-placeholder');
+      if (placeholder) placeholder.style.display = 'flex';
+    }
+    (function() {
+      var toggle = document.getElementById('nav-toggle');
+      var nav = document.getElementById('main-nav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', function() {
+        var expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', !expanded);
+        nav.classList.toggle('open');
+      });
+    })();
+  </script>
+</body>
+</html>
