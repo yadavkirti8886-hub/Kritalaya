@@ -40,7 +40,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-grid">
-          <div class="hero-content">
+          <div class="hero-content" data-reveal>
             <p class="hero-eyebrow">ABODE OF HANDMADE CREATIONS</p>
             <h1>Handmade, not mass-made.</h1>
             <p class="hero-desc">Indian crafts, sourced directly from artisans. Every piece is made by hand, in small batches, and carries the name of the craft and the cluster it comes from.</p>
@@ -63,11 +63,11 @@
     <section class="section" id="crafts">
       <div class="container">
         <header class="section-header">
-          <h2 class="section-title">Shop by Craft</h2>
+          <h2 class="section-title" data-reveal>Shop by Craft</h2>
         </header>
         <div class="grid grid-3">
-          <% categories.forEach(function(cat) { %>
-            <article class="card">
+          <% categories.forEach(function(cat, index) { %>
+            <article class="card homepage-category-card" data-reveal data-delay="<%= index + 1 %>">
               <div class="img-frame">
                 <img src="<%= cat.image %>" alt="<%= cat.alt %>" onerror="hideBrokenImage(this)">
                 <div class="img-placeholder"><%= cat.name %> image coming soon</div>
@@ -87,11 +87,11 @@
     <section class="section section-white" id="new">
       <div class="container">
         <header class="section-header">
-          <h2 class="section-title">New from the Workshops</h2>
+          <h2 class="section-title" data-reveal>New from the Workshops</h2>
         </header>
         <div class="grid grid-3">
-          <% products.forEach(function(p) { %>
-            <article class="product-card">
+          <% products.forEach(function(p, index) { %>
+            <article class="product-card homepage-product-card" data-reveal data-delay="<%= index + 1 %>">
               <div class="img-frame">
                 <img src="<%= p.image %>" alt="<%= p.alt %>" onerror="hideBrokenImage(this)">
                 <div class="img-placeholder"><%= p.name %> image coming soon</div>
@@ -116,8 +116,8 @@
     <section class="promise-strip">
       <div class="container">
         <div class="grid grid-4">
-          <% promiseItems.forEach(function(p) { %>
-            <div class="promise-item">
+          <% promiseItems.forEach(function(p, index) { %>
+            <div class="promise-item" data-reveal data-delay="<%= index + 1 %>">
               <h3><%= p.title %></h3>
               <p><%= p.description %></p>
             </div>
@@ -129,7 +129,7 @@
     <!-- SECTION 7 — CRAFT STORY TEASER -->
     <section class="section craft-story">
       <div class="container">
-        <div class="two-col">
+        <div class="two-col" data-reveal>
           <div class="story-content">
             <p class="story-eyebrow">CRAFT STORIES</p>
             <h2>What is Meenakari?</h2>
@@ -150,8 +150,8 @@
     <section class="section section-white trust-bar">
       <div class="container">
         <div class="grid grid-3">
-          <% trustItems.forEach(function(t) { %>
-            <div class="trust-item">
+          <% trustItems.forEach(function(t, index) { %>
+            <div class="trust-item" data-reveal data-delay="<%= index + 1 %>">
               <h3><%= t.title %></h3>
               <p><%= t.description %></p>
             </div>
@@ -222,5 +222,7 @@
       });
     })();
   </script>
+  <script src="/js/reveal.js" defer></script>
+  <script src="/js/img-fade.js" defer></script>
 </body>
 </html>

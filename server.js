@@ -2,8 +2,8 @@ const express = require('express');
 const path = require('path');
 
 const app = express();
-const PORT = 3000;
-const HOST = 'localhost';
+const PORT = process.env.PORT || 3000;
+const HOST = '0.0.0.0';
 
 // ---------------------------------------------------------------------------
 // Template engine
@@ -24,7 +24,7 @@ const formatPrice = (amount) =>
 
 // ---------------------------------------------------------------------------
 // Data (in-memory, no database)
-// ---------------------------------------------------------------------------
+// -------------------------------------------------------------------------//
 
 const categories = [
   {
@@ -250,8 +250,15 @@ app.use((req, res) => {
 });
 
 // ---------------------------------------------------------------------------
-// Start server
+// Start server (local development only)
 // ---------------------------------------------------------------------------
-app.listen(PORT, HOST, () => {
-  console.log(`KRITALAYA server running at http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`KRITALAYA server running at http://${HOST}:${PORT}`);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Export app for Vercel
+// ---------------------------------------------------------------------------
+module.exports = app;
